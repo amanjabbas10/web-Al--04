@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Photo Editor — DesignPhoto AI</title>
+    <meta name="description"
+        content="AI Photo Editor UI demo: upload, drag-and-drop editor, text, filters, background remover, HD export." />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="bg-anim" aria-hidden="true"></div>
+    <div id="page-loader" role="status" aria-live="polite">
+        <div class="loader-card">
+            <div class="loader-top">
+                <div class="logo-mark" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2l2.2 6.6H21l-5.5 4 2.1 6.4L12 15.6 6.4 19l2.1-6.4L3 8.6h6.8L12 2z" stroke="white"
+                            stroke-width="1.6" stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="loader-title">DesignPhoto AI</div>
+                    <div class="loader-sub">Preparing editor workspace…</div>
+                </div>
+            </div>
+            <div class="loader-bar" aria-hidden="true"><i></i></div>
+        </div>
+    </div>
+    <div class="cursor-glow" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html">
+                <span class="brand-badge" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2l2.2 6.6H21l-5.5 4 2.1 6.4L12 15.6 6.4 19l2.1-6.4L3 8.6h6.8L12 2z" stroke="white"
+                            stroke-width="1.8" stroke-linejoin="round" />
+                    </svg>
+                </span>
+                <div><strong>DesignPhoto</strong> <span>AI</span></div>
+            </a>
+
+            <nav class="nav-links" aria-label="Primary navigation">
+                <a data-nav="home" href="index.html">Home</a>
+                <a data-nav="generator" href="ai-generator.html">AI Generator</a>
+                <a data-nav="editor" href="photo-editor.html">Photo Editor</a>
+                <a data-nav="pricing" href="pricing.html">Pricing</a>
+                <a data-nav="about" href="about.html">About</a>
+                <a data-nav="contact" href="contact.html">Contact</a>
+                <a data-nav="dashboard" href="dashboard.html">Dashboard</a>
+            </nav>
+
+            <div class="header-actions">
+                <div class="field" style="min-width:130px">
+                    <label for="lang-select" style="display:block; margin-bottom:6px;">Language</label>
+                    <select id="lang-select" style="padding:10px 12px; border-radius:14px;">
+                        <option value="en">English</option>
+                        <option value="ar">Arabic</option>
+                        <option value="ku">Kurdish</option>
+                    </select>
+                </div>
+
+                <button id="theme-toggle" class="icon-btn" type="button" title="Toggle mode"
+                    aria-label="Toggle dark/light mode">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 12.8A9 9 0 1111.2 3a7 7 0 109.8 9.8z" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" />
+                    </svg>
+                </button>
+
+                <button id="hamburger" class="icon-btn hamburger" type="button" aria-label="Open menu">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-drawer" class="mobile-drawer" aria-label="Mobile menu">
+            <a data-nav="home" href="index.html">Home</a>
+            <a data-nav="generator" href="ai-generator.html">AI Generator</a>
+            <a data-nav="editor" href="photo-editor.html">Photo Editor</a>
+            <a data-nav="pricing" href="pricing.html">Pricing</a>
+            <a data-nav="about" href="about.html">About</a>
+            <a data-nav="contact" href="contact.html">Contact</a>
+            <a data-nav="dashboard" href="dashboard.html">Dashboard</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="section-title" style="margin-bottom:12px">
+                    <h2 class="reveal" style="font-size:26px">Photo Editor</h2>
+                    <p class="reveal">Upload • Remove background • Add text • Apply filters • Preview before/after</p>
+                </div>
+
+                <div class="two-col" style="align-items:start">
+                    <div class="panel glass reveal">
+                        <h3 style="margin:0 0 10px">1) Upload</h3>
+                        <div class="dropzone" id="image-dropzone">
+                            <div>
+                                <b style="display:block; margin-bottom:8px">Drag & drop editor input</b>
+                                <p>or select an image to preview (UI demo).</p>
+                                <input id="image-input" type="file" accept="image/*" style="margin-top:10px" />
+                            </div>
+                        </div>
+
+                        <div class="editor-toolbar">
+                            <div class="field" style="flex:1">
+                                <label for="text-input">Add Text</label>
+                                <input id="text-input" type="text" placeholder="e.g., Neon Future" />
+                            </div>
+                            <div class="field" style="min-width:150px">
+                                <label for="text-color">Color</label>
+                                <select id="text-color">
+                                    <option value="#a855f7">Purple</option>
+                                    <option value="#22d3ee">Cyan</option>
+                                    <option value="#ec4899">Pink</option>
+                                    <option value="#3b82f6">Blue</option>
+                                    <option value="#34d399">Mint</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="editor-toolbar" style="margin-top:12px">
+                            <button class="btn small primary" type="button" id="btn-text">Apply Text</button>
+                            <button class="btn small" type="button" id="btn-bg">Background Remover</button>
+                            <button class="btn small" type="button" id="btn-filter">Apply Filter</button>
+                        </div>
+
+                        <div class="editor-toolbar" style="margin-top:12px">
+                            <button class="btn small primary" type="button" id="btn-hd">AI Enhance (HD)</button>
+                            <button class="btn small" type="button" id="btn-hd2">Ultra Export</button>
+                        </div>
+
+                        <div style="margin-top:14px" class="panel" aria-label="Filters and effects panel">
+                            <h3 style="margin:0 0 10px">Filters & Effects</h3>
+                            <div class="two-col">
+                                <div class="field">
+                                    <label for="filter">Filter</label>
+                                    <select id="filter">
+                                        <option>Neon Contrast</option>
+                                        <option>Cosmic Glow</option>
+                                        <option>Ice Lens</option>
+                                        <option>Studio Clean</option>
+                                    </select>
+                                </div>
+                                <div class="field">
+                                    <label for="strength">Strength</label>
+                                    <select id="strength">
+                                        <option value="30">30%</option>
+                                        <option value="55" selected>55%</option>
+                                        <option value="80">80%</option>
+                                        <option value="100">100%</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <p style="margin:10px 0 0; color:var(--muted); font-size:13px; line-height:1.6">Controls
+                                update the preview slider (mock effects).</p>
+                        </div>
+
+                        <div class="editor-toolbar" style="margin-top:12px">
+                            <button class="btn small primary" type="button" id="btn-save">Save Project</button>
+                            <button class="btn small" type="button" id="btn-download-png">Download PNG</button>
+                            <button class="btn small" type="button" id="btn-download-jpg">Download JPG</button>
+                        </div>
+                    </div>
+
+                    <div class="panel glass reveal">
+                        <h3 style="margin:0 0 10px">2) Before / After Preview</h3>
+
+                        <div class="compare" id="compare">
+                            <img id="before-img" alt="Before"
+                                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23070816'/%3E%3Cstop offset='1' stop-color='%233b82f6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='900' height='600' fill='url(%23g)'/%3E%3Ctext x='60' y='90' fill='%23ffffff' opacity='.85' font-family='Arial' font-size='34'%3EBEFORE%3C/text%3E%3C/svg%3E" />
+                            <div class="top" aria-hidden="true">
+                                <img id="after-img" alt="After"
+                                    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600'%3E%3Cdefs%3E%3CradialGradient id='r' cx='30%25' cy='30%25' r='80%25'%3E%3Cstop offset='0' stop-color='%23a855f7'/%3E%3Cstop offset='1' stop-color='%23070816'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='900' height='600' fill='url(%23r)'/%3E%3Ctext x='60' y='90' fill='%23ffffff' opacity='.90' font-family='Arial' font-size='34'%3EAfTER%3C/text%3E%3C/svg%3E" />
+                            </div>
+                            <div class="handle" aria-hidden="true"></div>
+                            <div class="hint">Drag to compare</div>
+                        </div>
+
+                        <div class="editor-toolbar" style="margin-top:12px">
+                            <div class="field" style="flex:1">
+                                <label for="compare-range">Comparison</label>
+                                <input id="compare-range" type="range" min="0" max="100" value="55" />
+                            </div>
+                            <div class="field" style="min-width:220px">
+                                <label>Quick preview</label>
+                                <div style="display:flex; gap:10px; flex-wrap:wrap">
+                                    <button class="btn small" type="button" data-quick="text">Text</button>
+                                    <button class="btn small" type="button" data-quick="remove">Remove BG</button>
+                                    <button class="btn small" type="button" data-quick="hd">HD</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="panel" style="margin-top:14px">
+                            <h3 style="margin:0 0 10px">3) Drag-and-drop editor area</h3>
+                            <div class="dropzone" style="min-height:130px" id="editor-dropzone">
+                                <p><b style="display:block; margin-bottom:6px">Drop to apply</b> UI editor zone — drop
+                                    triggers a mock enhancement.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <div>
+                <div class="brand" style="gap:12px"><span class="brand-badge" aria-hidden="true">AI</span>
+                    <div><strong>DesignPhoto</strong> <span>AI</span></div>
+                </div>
+                <p style="margin:12px 0 0; color:var(--muted); line-height:1.7">Premium editor UI demo.</p>
+                <p style="margin:10px 0 0; color:var(--muted); font-size:13px" data-i18n="footer.note">© DesignPhoto AI.
+                    All rights reserved.</p>
+            </div>
+            <div class="footer-social" aria-label="Social media">
+                <div class="social" title="Twitter" aria-label="Twitter" role="button">𝕏</div>
+                <div class="social" title="Instagram" aria-label="Instagram" role="button">◎</div>
+                <div class="social" title="GitHub" aria-label="GitHub" role="button">⌁</div>
+                <div class="social" title="Dribbble" aria-label="Dribbble" role="button">◍</div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="fab-wrap" aria-label="Quick actions">
+        <button class="fab primary" id="fab-primary" type="button" aria-label="Open Photo Editor">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 7h16v14H4z" stroke="white" stroke-width="1.8" />
+                <path d="M6 3h12v4H6z" stroke="white" stroke-width="1.8" />
+            </svg>
+        </button>
+        <div class="fab-tooltip">Editor</div>
+
+        <button class="fab" id="fab-generator" type="button" aria-label="Open AI Generator">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7z" stroke="white" stroke-width="1.8"
+                    stroke-linejoin="round" />
+            </svg>
+        </button>
+        <div class="fab-tooltip">Generator</div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        (function () {
+            const before = document.getElementById('before-img');
+            const after = document.getElementById('after-img');
+            const range = document.getElementById('compare-range');
+            const inputText = document.getElementById('text-input');
+            const textColor = document.getElementById('text-color');
+            const filter = document.getElementById('filter');
+            const strength = document.getElementById('strength');
+
+            const makeAfterSVG = (mode) => {
+                const t = (inputText && inputText.value && inputText.value.trim()) ? inputText.value.trim() : 'DesignPhoto AI';
+                const c = (textColor && textColor.value) ? textColor.value : '#a855f7';
+                const f = filter ? filter.value : 'Neon Contrast';
+                const s = strength ? strength.value : '55';
+                const label = mode ? mode : `${f} • ${s}%`;
+                const esc = (str) => String(str).replace(/&/g, '&amp;').replace(/</g, '<').replace(/>/g, '>');
+                const svg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600">
+  <defs>
+    <radialGradient id="r" cx="35%" cy="25%" r="85%">
+      <stop offset="0" stop-color="${c}"/>
+      <stop offset="1" stop-color="#070816"/>
+    </radialGradient>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="600" fill="url(#g)" opacity=".20"/>
+  <rect width="900" height="600" fill="url(#r)"/>
+  <path d="M0 470 C 160 420 260 540 430 500 C 615 455 725 545 900 505 L 900 600 L 0 600 Z" fill="#ec4899" opacity=".22"/>
+  <text x="58" y="92" fill="#ffffff" opacity=".92" font-family="Arial" font-size="34" font-weight="800">${esc(t)}</text>
+  <text x="58" y="140" fill="#ffffff" opacity=".72" font-family="Arial" font-size="18">${esc(label)}</text>
+  <circle cx="720" cy="135" r="120" fill="#a855f7" opacity=".18"/>
+</svg>`;
+                return 'data:image/svg+xml,' + encodeURIComponent(svg);
+            };
+
+            const apply = (mode) => {
+                if (after) after.src = makeAfterSVG(mode);
+                if (range) range.value = '70';
+            };
+
+            const btnText = document.getElementById('btn-text');
+            const btnBg = document.getElementById('btn-bg');
+            const btnFilter = document.getElementById('btn-filter');
+            const btnHD = document.getElementById('btn-hd');
+            const btnHD2 = document.getElementById('btn-hd2');
+            const btnSave = document.getElementById('btn-save');
+            const editorDrop = document.getElementById('editor-dropzone');
+
+            btnText && btnText.addEventListener('click', () => apply('Text Glow'));
+            btnBg && btnBg.addEventListener('click', () => apply('Background Removed'));
+            btnFilter && btnFilter.addEventListener('click', () => apply('Cinematic Filter'));
+            btnHD && btnHD.addEventListener('click', () => apply('AI Enhance (HD)'));
+            btnHD2 && btnHD2.addEventListener('click', () => apply('Ultra Export'));
+
+            editorDrop && ['dragover', 'dragenter'].forEach(ev => {
+                editorDrop.addEventListener(ev, (e) => { e.preventDefault(); editorDrop.classList.add('drag'); });
+            });
+            editorDrop && ['dragleave', 'drop'].forEach(ev => {
+                editorDrop.addEventListener(ev, (e) => { editorDrop.classList.remove('drag'); });
+            });
+            editorDrop && editorDrop.addEventListener('drop', (e) => {
+                e.preventDefault();
+                apply('Drop Remix');
+            });
+
+            const saveProject = () => {
+                const key = 'dpa_projects';
+                const raw = localStorage.getItem(key);
+                const arr = raw ? JSON.parse(raw) : [];
+                const title = (inputText && inputText.value.trim()) ? inputText.value.trim() : 'Untitled Edit';
+                arr.unshift({ title, createdAt: new Date().toISOString(), type: 'edit' });
+                localStorage.setItem(key, JSON.stringify(arr.slice(0, 24)));
+                alert('Saved to dashboard (localStorage).');
+            };
+
+            btnSave && btnSave.addEventListener('click', saveProject);
+
+            const download = (kind) => {
+                // UI-only: download the after preview as SVG data (mock)
+                const url = after && after.src ? after.src : '';
+                if (!url) { alert('Nothing to download'); return; }
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `designphoto-ai-${kind}.svg`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+            };
+
+            document.getElementById('btn-download-png') && document.getElementById('btn-download-png').addEventListener('click', () => download('png'));
+            document.getElementById('btn-download-jpg') && document.getElementById('btn-download-jpg').addEventListener('click', () => download('jpg'));
+
+            // Quick preview buttons
+            document.querySelectorAll('button[data-quick]').forEach(b => {
+                b.addEventListener('click', () => {
+                    const q = b.getAttribute('data-quick');
+                    if (q === 'text') apply('Quick Text');
+                    if (q === 'remove') apply('Quick Background Remover');
+                    if (q === 'hd') apply('Quick HD Enhance');
+                });
+            });
+        })();
+    </script>
+</body>
+
+</html>

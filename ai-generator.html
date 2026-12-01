@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Generator — DesignPhoto AI</title>
+    <meta name="description" content="AI photo generation UI demo for DesignPhoto AI." />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="bg-anim" aria-hidden="true"></div>
+    <div id="page-loader" role="status" aria-live="polite">
+        <div class="loader-card">
+            <div class="loader-top">
+                <div class="logo-mark" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2l2.2 6.6H21l-5.5 4 2.1 6.4L12 15.6 6.4 19l2.1-6.4L3 8.6h6.8L12 2z" stroke="white"
+                            stroke-width="1.6" stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="loader-title">DesignPhoto AI</div>
+                    <div class="loader-sub">Generating neon concepts…</div>
+                </div>
+            </div>
+            <div class="loader-bar" aria-hidden="true"><i></i></div>
+        </div>
+    </div>
+    <div class="cursor-glow" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html">
+                <span class="brand-badge" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2l2.2 6.6H21l-5.5 4 2.1 6.4L12 15.6 6.4 19l2.1-6.4L3 8.6h6.8L12 2z" stroke="white"
+                            stroke-width="1.8" stroke-linejoin="round" />
+                    </svg>
+                </span>
+                <div><strong>DesignPhoto</strong> <span>AI</span></div>
+            </a>
+
+            <nav class="nav-links" aria-label="Primary navigation">
+                <a data-nav="home" href="index.html">Home</a>
+                <a data-nav="generator" href="ai-generator.html">AI Generator</a>
+                <a data-nav="editor" href="photo-editor.html">Photo Editor</a>
+                <a data-nav="pricing" href="pricing.html">Pricing</a>
+                <a data-nav="about" href="about.html">About</a>
+                <a data-nav="contact" href="contact.html">Contact</a>
+                <a data-nav="dashboard" href="dashboard.html">Dashboard</a>
+            </nav>
+
+            <div class="header-actions">
+                <div class="field" style="min-width:130px">
+                    <label for="lang-select" style="display:block; margin-bottom:6px;">Language</label>
+                    <select id="lang-select" style="padding:10px 12px; border-radius:14px;">
+                        <option value="en">English</option>
+                        <option value="ar">Arabic</option>
+                        <option value="ku">Kurdish</option>
+                    </select>
+                </div>
+
+                <button id="theme-toggle" class="icon-btn" type="button" title="Toggle mode"
+                    aria-label="Toggle dark/light mode">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 12.8A9 9 0 1111.2 3a7 7 0 109.8 9.8z" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" />
+                    </svg>
+                </button>
+
+                <button id="hamburger" class="icon-btn hamburger" type="button" aria-label="Open menu">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-drawer" class="mobile-drawer" aria-label="Mobile menu">
+            <a data-nav="home" href="index.html">Home</a>
+            <a data-nav="generator" href="ai-generator.html">AI Generator</a>
+            <a data-nav="editor" href="photo-editor.html">Photo Editor</a>
+            <a data-nav="pricing" href="pricing.html">Pricing</a>
+            <a data-nav="about" href="about.html">About</a>
+            <a data-nav="contact" href="contact.html">Contact</a>
+            <a data-nav="dashboard" href="dashboard.html">Dashboard</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-grid">
+                <div>
+                    <div class="kicker reveal"><span class="dot" aria-hidden="true"></span> AI photo generation UI</div>
+                    <h1 class="h1 reveal">Generate futuristic images</h1>
+                    <p class="subhead reveal">This is a premium front-end demo: prompts, quality controls, and an
+                        interactive gallery with save-to-dashboard behavior.</p>
+
+                    <div class="cta-row reveal">
+                        <button class="btn primary" type="button" id="btn-generate">Generate</button>
+                        <button class="btn" type="button" id="btn-random">Random Prompt</button>
+                        <a class="btn ghost" href="dashboard.html">View saved</a>
+                    </div>
+                </div>
+
+                <aside class="hero-card glass reveal">
+                    <h2 style="margin:0 0 10px">Upload (optional)</h2>
+                    <div class="dropzone" id="image-dropzone">
+                        <div>
+                            <b style="display:block; margin-bottom:8px">Drag & drop</b>
+                            <p>or select an image file to guide generation (UI demo).</p>
+                            <input id="image-input" type="file" accept="image/*" style="margin-top:10px" />
+                        </div>
+                    </div>
+
+                    <div class="editor-toolbar" style="margin-top:14px">
+                        <div class="field" style="flex:1">
+                            <label for="prompt">Prompt</label>
+                            <input id="prompt" type="text" value="a cyber neon portrait with bokeh lights" />
+                        </div>
+                    </div>
+
+                    <div class="two-col" style="margin-top:12px">
+                        <div class="field">
+                            <label for="style">Style</label>
+                            <select id="style">
+                                <option>Futuristic</option>
+                                <option>Studio</option>
+                                <option>Cosmic</option>
+                                <option>Minimal</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="ratio">Aspect ratio</label>
+                            <select id="ratio">
+                                <option value="1:1">1:1</option>
+                                <option value="4:5">4:5</option>
+                                <option value="16:9">16:9</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="editor-toolbar" style="margin-top:12px">
+                        <button class="btn small primary" type="button" id="hd-btn">AI Enhance (HD)</button>
+                        <button class="btn small" type="button" id="rem-btn">Remix</button>
+                    </div>
+                    <p style="margin:10px 0 0; color:var(--muted); font-size:13px; line-height:1.6">No backend —
+                        generation is mocked with neon previews.</p>
+                </aside>
+            </div>
+        </section>
+
+        <section class="reveal">
+            <div class="container">
+                <div class="section-title">
+                    <h2>AI Gallery</h2>
+                    <p>Click “Save” on a card to store it in your dashboard (localStorage).</p>
+                </div>
+
+                <div class="gallery" id="gen-gallery">
+                    <a class="shot small" href="#" data-save-title="Nebula Portrait" aria-label="Nebula Portrait">
+                        <div class="img" aria-hidden="true"></div>
+                        <img alt="Nebula"
+                            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23a855f7'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='900' height='600' fill='url(%23g)'/%3E%3Ccircle cx='700' cy='140' r='120' fill='%23ec4899' opacity='.35'/%3E%3C/svg%3E" />
+                        <div class="overlay"></div>
+                        <div class="label"><b>Nebula Portrait</b><span>Save to dashboard</span></div>
+                    </a>
+
+                    <a class="shot big" href="#" data-save-title="Cyber Sunset" aria-label="Cyber Sunset">
+                        <div class="img" aria-hidden="true"></div>
+                        <img alt="Cyber Sunset"
+                            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='800'%3E%3Cdefs%3E%3CradialGradient id='r' cx='30%25' cy='30%25' r='80%25'%3E%3Cstop offset='0' stop-color='%233b82f6'/%3E%3Cstop offset='1' stop-color='%23070816'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='1200' height='800' fill='url(%23r)'/%3E%3Cpath d='M0 580 C 260 520 410 710 650 650 C 900 585 1010 700 1200 640 L1200 800 L0 800 Z' fill='%23a855f7' opacity='.35'/%3E%3C/svg%3E" />
+                        <div class="overlay"></div>
+                        <div class="label"><b>Cyber Sunset</b><span>Sky synth • Save</span></div>
+                    </a>
+
+                    <a class="shot small" href="#" data-save-title="Ice Lens" aria-label="Ice Lens">
+                        <div class="img" aria-hidden="true"></div>
+                        <img alt="Ice"
+                            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%233b82f6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='900' height='600' fill='url(%23g)'/%3E%3Crect x='110' y='120' width='680' height='360' rx='60' fill='%23ffffff' opacity='.08'/%3E%3C/svg%3E" />
+                        <div class="overlay"></div>
+                        <div class="label"><b>Ice Lens</b><span>HD boost • Save</span></div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <div class="section-title">
+                    <h2 class="reveal">Animated statistics</h2>
+                    <p class="reveal">Neon counters (scroll into view)</p>
+                </div>
+                <div class="grid-3">
+                    <div class="card glass reveal">
+                        <div style="font-size:34px; font-weight:1000"><span class="stat-count" data-target="128"
+                                data-unit="+">0</span></div>
+                        <p style="margin:6px 0 0; color:var(--muted); font-size:14px">Creative prompts</p>
+                    </div>
+                    <div class="card glass reveal">
+                        <div style="font-size:34px; font-weight:1000"><span class="stat-count" data-target="46"
+                                data-unit="k">0</span></div>
+                        <p style="margin:6px 0 0; color:var(--muted); font-size:14px">Preview renders</p>
+                    </div>
+                    <div class="card glass reveal">
+                        <div style="font-size:34px; font-weight:1000"><span class="stat-count" data-target="7"
+                                data-unit="">0</span><span style="color:var(--muted); font-weight:900">/</span><span
+                                style="color:var(--muted); font-weight:900">day</span></div>
+                        <p style="margin:6px 0 0; color:var(--muted); font-size:14px">HD export upgrades</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <div>
+                <div class="brand" style="gap:12px"><span class="brand-badge" aria-hidden="true">AI</span>
+                    <div><strong>DesignPhoto</strong> <span>AI</span></div>
+                </div>
+                <p style="margin:12px 0 0; color:var(--muted); line-height:1.7">Premium AI generation UI demo.</p>
+                <p style="margin:10px 0 0; color:var(--muted); font-size:13px" data-i18n="footer.note">© DesignPhoto AI.
+                    All rights reserved.</p>
+            </div>
+            <div class="footer-social" aria-label="Social media">
+                <div class="social" title="Twitter" aria-label="Twitter" role="button">𝕏</div>
+                <div class="social" title="Instagram" aria-label="Instagram" role="button">◎</div>
+                <div class="social" title="GitHub" aria-label="GitHub" role="button">⌁</div>
+                <div class="social" title="Dribbble" aria-label="Dribbble" role="button">◍</div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="fab-wrap" aria-label="Quick actions">
+        <button class="fab primary" id="fab-primary" type="button" aria-label="Open Photo Editor">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 7h16v14H4z" stroke="white" stroke-width="1.8" />
+                <path d="M6 3h12v4H6z" stroke="white" stroke-width="1.8" />
+            </svg>
+        </button>
+        <div class="fab-tooltip">Editor</div>
+
+        <button class="fab" id="fab-generator" type="button" aria-label="Open AI Generator">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7z" stroke="white" stroke-width="1.8"
+                    stroke-linejoin="round" />
+            </svg>
+        </button>
+        <div class="fab-tooltip">Generator</div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Generator mock interactions + save-to-dashboard
+        (function () {
+            const btn = document.getElementById('btn-generate');
+            const rand = document.getElementById('btn-random');
+            const promptEl = document.getElementById('prompt');
+            const gallery = document.getElementById('gen-gallery');
+            const hd = document.getElementById('hd-btn');
+            const rem = document.getElementById('rem-btn');
+
+            const prompts = [
+                'a neon cyber astronaut portrait, rim light, bokeh',
+                'minimal studio product photo with purple-blue glow',
+                'cosmic nebula fashion editorial, ultra sharp',
+                'futuristic landscape with holographic clouds, cinematic contrast',
+                'ice lens macro with crystalline reflections, HD clarity'
+            ];
+
+            const saveProject = (title) => {
+                const key = 'dpa_projects';
+                const raw = localStorage.getItem(key);
+                const arr = raw ? JSON.parse(raw) : [];
+                const now = new Date().toISOString();
+                arr.unshift({ title, createdAt: now, type: 'generation' });
+                localStorage.setItem(key, JSON.stringify(arr.slice(0, 24)));
+            };
+
+            if (gallery) {
+                gallery.addEventListener('click', (e) => {
+                    const a = e.target.closest('a[data-save-title]');
+                    if (!a) return;
+                    e.preventDefault();
+                    const title = a.getAttribute('data-save-title');
+                    saveProject(title);
+                    a.querySelector('.label span') && (a.querySelector('.label span').textContent = 'Saved ✓');
+                });
+            }
+
+            const mockGenerate = (mode) => {
+                const base = promptEl ? promptEl.value.trim() : '';
+                const suffix = mode ? ` • ${mode}` : '';
+                const title = `AI Remix: ${base.slice(0, 28).replace(/\s+/g, ' ')}${base.length > 28 ? '…' : ''}${suffix}`;
+                const now = Date.now();
+                // create a new shot preview
+                const a = document.createElement('a');
+                a.className = 'shot small';
+                a.href = '#';
+                a.setAttribute('data-save-title', title);
+                a.setAttribute('aria-label', title);
+                a.innerHTML = `
+          <div class="img" aria-hidden="true"></div>
+          <img alt="Generated" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23a855f7'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3CradialGradient id='r' cx='30%25' cy='30%25' r='70%25'%3E%3Cstop offset='0' stop-color='%233b82f6'/%3E%3Cstop offset='1' stop-color='%23070816'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='900' height='600' fill='url(%23g)'/%3E%3Crect width='900' height='600' fill='url(%23r)' opacity='.55'/%3E%3Cpath d='M0 480 C 140 430 240 540 420 500 C 620 455 730 540 900 500 L 900 600 L 0 600 Z' fill='%23ec4899' opacity='.28'/%3E%3Ctext x='40' y='92' fill='%23ffffff' opacity='.85' font-family='Arial' font-size='30'%3E%3C![CDATA[${now}%]]%3E%3C/text%3E%3C/svg%3E" />
+          <div class="overlay"></div>
+          <div class="label"><b>${title.replace(/</g, '<').slice(0, 18)}${title.length > 18 ? '…' : ''}</b><span>Save to dashboard</span></div>
+        `;
+                gallery.prepend(a);
+            };
+
+            if (btn) btn.addEventListener('click', () => {
+                if (promptEl && !promptEl.value.trim()) { promptEl.value = prompts[0]; }
+                const loading = btn;
+                btn.disabled = true;
+                const old = btn.textContent;
+                btn.textContent = 'Generating…';
+                setTimeout(() => { mockGenerate('AI'); btn.disabled = false; btn.textContent = old; }, 900);
+            });
+
+            if (rand) rand.addEventListener('click', () => {
+                if (promptEl) promptEl.value = prompts[Math.floor(Math.random() * prompts.length)];
+            });
+
+            if (hd) hd.addEventListener('click', () => mockGenerate('HD'));
+            if (rem) rem.addEventListener('click', () => mockGenerate('Remix'));
+        })();
+    </script>
+</body>
+
+</html>

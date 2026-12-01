@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DesignPhoto AI — Futuristic Photo Design & Editing</title>
+    <meta name="description"
+        content="DesignPhoto AI is an AI-powered platform for designing photos and generating creative image edits with premium, futuristic glassmorphism UI." />
+    <meta property="og:title" content="DesignPhoto AI" />
+    <meta property="og:description"
+        content="AI photo generation, editor, background remover, filters, and HD enhancements." />
+    <meta property="og:type" content="website" />
+
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="data:;base64,iVBORw0KGgo=" />
+</head>
+
+<body>
+    <div class="bg-anim" aria-hidden="true"></div>
+
+    <!-- Loading Screen -->
+    <div id="page-loader" role="status" aria-live="polite">
+        <div class="loader-card">
+            <div class="loader-top">
+                <div class="logo-mark" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2l2.2 6.6H21l-5.5 4 2.1 6.4L12 15.6 6.4 19l2.1-6.4L3 8.6h6.8L12 2z" stroke="white"
+                            stroke-width="1.6" stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="loader-title">DesignPhoto AI</div>
+                    <div class="loader-sub">Booting neon canvas…</div>
+                </div>
+            </div>
+            <div class="loader-bar" aria-hidden="true"><i></i></div>
+        </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-glow" aria-hidden="true"></div>
+
+    <!-- Navbar -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html" aria-label="DesignPhoto AI Home">
+                <span class="brand-badge" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2l2.2 6.6H21l-5.5 4 2.1 6.4L12 15.6 6.4 19l2.1-6.4L3 8.6h6.8L12 2z" stroke="white"
+                            stroke-width="1.8" stroke-linejoin="round" />
+                    </svg>
+                </span>
+                <div>
+                    <strong>DesignPhoto</strong> <span>AI</span>
+                </div>
+            </a>
+
+            <nav class="nav-links" aria-label="Primary navigation">
+                <a data-nav="home" href="index.html">Home</a>
+                <a data-nav="generator" href="ai-generator.html">AI Generator</a>
+                <a data-nav="editor" href="photo-editor.html">Photo Editor</a>
+                <a data-nav="pricing" href="pricing.html">Pricing</a>
+                <a data-nav="about" href="about.html">About</a>
+                <a data-nav="contact" href="contact.html">Contact</a>
+                <a data-nav="dashboard" href="dashboard.html">Dashboard</a>
+            </nav>
+
+            <div class="header-actions">
+                <div class="field" style="min-width:130px">
+                    <label for="lang-select" style="display:block; margin-bottom:6px;"></label>
+                    <select id="lang-select" style="padding:10px 12px; border-radius:14px;">
+                        <option value="en">English</option>
+                        <option value="ar">Arabic</option>
+                        <option value="ku">Kurdish</option>
+                    </select>
+                </div>
+
+                <button id="theme-toggle" class="icon-btn" type="button" title="Toggle mode"
+                    aria-label="Toggle dark/light mode">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 12.8A9 9 0 1111.2 3a7 7 0 109.8 9.8z" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" />
+                    </svg>
+                </button>
+
+                <button id="hamburger" class="icon-btn hamburger" type="button" aria-label="Open menu">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-drawer" class="mobile-drawer" aria-label="Mobile menu">
+            <a data-nav="home" href="index.html">Home</a>
+            <a data-nav="generator" href="ai-generator.html">AI Generator</a>
+            <a data-nav="editor" href="photo-editor.html">Photo Editor</a>
+            <a data-nav="pricing" href="pricing.html">Pricing</a>
+            <a data-nav="about" href="about.html">About</a>
+            <a data-nav="contact" href="contact.html">Contact</a>
+            <a data-nav="dashboard" href="dashboard.html">Dashboard</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <div>
+                    <div class="kicker reveal"> <span class="dot" aria-hidden="true"></span><span
+                            data-i18n="home.kicker">Premium AI photo design</span></div>
+                    <h1 class="h1 reveal">DesignPhotos that feel <span
+                            style="background:linear-gradient(90deg,var(--purple),var(--cyan)); -webkit-background-clip:text; color:transparent;">alive</span>.
+                    </h1>
+                    <p class="subhead reveal" data-i18n="home.hero.sub">Create stunning edits with AI generation,
+                        drag-and-drop editing, and futuristic photo enhancements.</p>
+
+                    <div class="typing reveal" aria-label="Hero typing animation">
+                        <span class="cursor" aria-hidden="true"></span>
+                        <span style="font-weight:950"><span id="typing-target">Design</span></span>
+                    </div>
+
+                    <div class="cta-row reveal">
+                        <a class="btn primary" href="ai-generator.html"><span data-i18n="cta.primary">Generate your next
+                                masterpiece</span></a>
+                        <a class="btn ghost" href="photo-editor.html"><span data-i18n="cta.secondary">Try AI
+                                Editor</span></a>
+                        <a class="btn" href="pricing.html">See Pricing</a>
+                    </div>
+                </div>
+
+                <article class="hero-card glass reveal">
+                    <div class="section-title" style="margin-bottom:10px">
+                        <h2 style="margin:0" class="reveal">Live AI preview</h2>
+                        <p class="reveal" style="margin:0">Drag → Remix → Download</p>
+                    </div>
+                    <div class="mini-grid">
+                        <div class="mini-item glow-hover">
+                            <i aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M4 4h16v16H4z" stroke="white" stroke-opacity=".85" stroke-width="1.6" />
+                                    <path d="M7 14l3-3 2 2 5-5" stroke="white" stroke-width="1.6" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                </svg>
+                            </i>
+                            <div>
+                                <b>AI Generate</b>
+                                <span>Turn text ideas into creative photo edits.</span>
+                            </div>
+                        </div>
+                        <div class="mini-item glow-hover">
+                            <i aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 3l8 5v8l-8 5-8-5V8l8-5z" stroke="white" stroke-opacity=".85"
+                                        stroke-width="1.6" />
+                                    <path d="M9 12l2 2 4-5" stroke="white" stroke-width="1.6" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                </svg>
+                            </i>
+                            <div>
+                                <b>HD Enhancement</b>
+                                <span>Neon clarity + sharp details for exports.</span>
+                            </div>
+                        </div>
+                        <div class="mini-item glow-hover">
+                            <i aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M4 7h16M7 4v6M17 4v6" stroke="white" stroke-opacity=".85"
+                                        stroke-width="1.6" stroke-linecap="round" />
+                                    <path d="M6 11c0 7 4 10 6 10s6-3 6-10" stroke="white" stroke-width="1.6"
+                                        stroke-linecap="round" />
+                                </svg>
+                            </i>
+                            <div>
+                                <b>Before/After</b>
+                                <span>Compare edits with a precision preview slider.</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap">
+                        <span class="btn small" role="note" aria-label="No backend note" style="opacity:.9">UI Demo • No
+                            backend</span>
+                        <a class="btn small primary" href="dashboard.html">Open Dashboard</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Showcase Gallery -->
+        <section class="reveal" aria-labelledby="showcase-title">
+            <div class="container">
+                <div class="section-title">
+                    <h2 id="showcase-title">AI Showcase</h2>
+                    <p>Hover for glow • Click to “save” mock project</p>
+                </div>
+
+                <div class="gallery" id="ai-gallery">
+                    <!-- Mock shots (SVG gradients used to avoid missing images) -->
+                    <a class="shot small" href="#" data-project="Nebula Portrait" aria-label="Nebula Portrait">
+                        <div class="img" aria-hidden="true"></div>
+                        <img alt="Nebula portrait"
+                            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23a855f7'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='900' height='600' fill='url(%23g)'/%3E%3Ccircle cx='720' cy='120' r='120' fill='%23ec4899' opacity='.35'/%3E%3C/svg%3E" />
+                        <div class="overlay"></div>
+                        <div class="label"><b>Nebula Portrait</b><span>AI remix • Ultra glow</span></div>
+                    </a>
+
+                    <a class="shot big" href="#" data-project="Cyber Sunset" aria-label="Cyber Sunset">
+                        <div class="img" aria-hidden="true"></div>
+                        <img alt="Cyber sunset"
+                            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='800'%3E%3Cdefs%3E%3CradialGradient id='r' cx='30%25' cy='30%25' r='80%25'%3E%3Cstop offset='0' stop-color='%233b82f6'/%3E%3Cstop offset='1' stop-color='%23070816'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='1200' height='800' fill='url(%23r)'/%3E%3Cpath d='M0 580 C 260 520 410 710 650 650 C 900 585 1010 700 1200 640 L1200 800 L0 800 Z' fill='%23a855f7' opacity='.35'/%3E%3C/svg%3E" />
+                        <div class="overlay"></div>
+                        <div class="label"><b>Cyber Sunset</b><span>Sky synth • Deep contrast</span></div>
+                    </a>
+
+                    <a class="shot small" href="#" data-project="Ice Lens" aria-label="Ice Lens">
+                        <div class="img" aria-hidden="true"></div>
+                        <img alt="Ice lens"
+                            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%233b82f6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='900' height='600' fill='url(%23g)'/%3E%3Crect x='110' y='120' width='680' height='360' rx='60' fill='%23ffffff' opacity='.08'/%3E%3C/svg%3E" />
+                        <div class="overlay"></div>
+                        <div class="label"><b>Ice Lens</b><span>HD boost • Clean bokeh</span></div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section>
+            <div class="container">
+                <div class="section-title">
+                    <h2>Features</h2>
+                    <p>Luxury tools for photo creation</p>
+                </div>
+
+                <div class="grid-4">
+                    <div class="card glass glow-hover reveal">
+                        <h3 style="margin:0 0 8px">AI Photo Generation</h3>
+                        <p style="margin:0; color:var(--muted); line-height:1.7; font-size:14px">Prompt-based image
+                            concepts with premium styling.</p>
+                    </div>
+                    <div class="card glass glow-hover reveal">
+                        <h3 style="margin:0 0 8px">Background Remover</h3>
+                        <p style="margin:0; color:var(--muted); line-height:1.7; font-size:14px">Clean cutouts ready for
+                            neon compositions.</p>
+                    </div>
+                    <div class="card glass glow-hover reveal">
+                        <h3 style="margin:0 0 8px">Filters & Effects</h3>
+                        <p style="margin:0; color:var(--muted); line-height:1.7; font-size:14px">Cinematic contrast,
+                            glow, and color science.</p>
+                    </div>
+                    <div class="card glass glow-hover reveal">
+                        <h3 style="margin:0 0 8px">HD Quality & Export</h3>
+                        <p style="margin:0; color:var(--muted); line-height:1.7; font-size:14px">PNG/JPG downloads with
+                            sharp finishing.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How it works -->
+        <section>
+            <div class="container">
+                <div class="section-title">
+                    <h2>How It Works</h2>
+                    <p>From idea to download — fast</p>
+                </div>
+
+                <div class="steps">
+                    <div class="step reveal">
+                        <div class="num">1</div>
+                        <b>Generate</b>
+                        <p>Use prompts and styles to create futuristic edits instantly.</p>
+                    </div>
+                    <div class="step reveal">
+                        <div class="num">2</div>
+                        <b>Upload</b>
+                        <p>Drag & drop your photo into the editor workspace.</p>
+                    </div>
+                    <div class="step reveal">
+                        <div class="num">3</div>
+                        <b>Enhance</b>
+                        <p>Boost clarity, remove background, add text, and remix.</p>
+                    </div>
+                    <div class="step reveal">
+                        <div class="num">4</div>
+                        <b>Download</b>
+                        <p>Export PNG/JPG with premium finishing and share it.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section>
+            <div class="container">
+                <div class="section-title">
+                    <h2>Testimonials</h2>
+                    <p>Creators love the glow</p>
+                </div>
+
+                <div class="slider" aria-label="Testimonials slider">
+                    <div class="grid-3" style="display:block">
+                        <div class="slider-controls" style="margin-bottom:8px">
+                            <button id="test-prev" class="pill" type="button"
+                                aria-label="Previous testimonial">←</button>
+                            <div style="color:var(--muted); font-weight:800; font-size:13px">Auto sliding</div>
+                            <button id="test-next" class="pill" type="button" aria-label="Next testimonial">→</button>
+                        </div>
+                    </div>
+
+                    <article class="testimonial reveal">
+                        <div class="quote">“The interface feels like a real AI studio. The before/after slider is
+                            insanely smooth.”</div>
+                        <div class="person">
+                            <div class="avatar" aria-hidden="true"></div>
+                            <div>
+                                <b>Neon Atelier</b>
+                                <span>Creative Director</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="testimonial reveal">
+                        <div class="quote">“Premium glass UI, quick generation, and HD exports — exactly what our team
+                            needed.”</div>
+                        <div class="person">
+                            <div class="avatar" aria-hidden="true"></div>
+                            <div>
+                                <b>Nova Labs</b>
+                                <span>Product Designer</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="testimonial reveal">
+                        <div class="quote">“Background removal + glow effects look professional. The experience is
+                            addictive.”</div>
+                        <div class="person">
+                            <div class="avatar" aria-hidden="true"></div>
+                            <div>
+                                <b>PixelWave</b>
+                                <span>Photographer</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- The JS shows/hides items; all are present for SEO/structure -->
+            </div>
+        </section>
+
+        <!-- Pricing Cards -->
+        <section>
+            <div class="container">
+                <div class="section-title">
+                    <h2 data-i18n="pricing.h">Pricing</h2>
+                    <p>Start free, scale to premium</p>
+                </div>
+
+                <div class="grid-3">
+                    <div class="price reveal">
+                        <div class="tag">Starter</div>
+                        <h3 style="margin-top:12px">$0</h3>
+                        <div class="big">Free</div>
+                        <ul>
+                            <li><i>✓</i> Basic AI generation UI</li>
+                            <li><i>✓</i> Limited mock projects</li>
+                            <li><i>✓</i> Standard exports</li>
+                        </ul>
+                        <div style="margin-top:16px"><a class="btn" href="ai-generator.html"
+                                style="display:inline-block; width:100%; text-align:center">Try Starter</a></div>
+                    </div>
+
+                    <div class="price popular reveal">
+                        <div class="tag">Popular</div>
+                        <h3 style="margin-top:12px">$19</h3>
+                        <div class="big">Pro</div>
+                        <ul>
+                            <li><i>✓</i> HD enhancement buttons</li>
+                            <li><i>✓</i> Editor tools & effects UI</li>
+                            <li><i>✓</i> Before/after preview slider</li>
+                        </ul>
+                        <div style="margin-top:16px"><a class="btn primary" href="pricing.html"
+                                style="display:inline-block; width:100%; text-align:center">Go Pro</a></div>
+                    </div>
+
+                    <div class="price reveal">
+                        <div class="tag">Studio</div>
+                        <h3 style="margin-top:12px">$49</h3>
+                        <div class="big">Team</div>
+                        <ul>
+                            <li><i>✓</i> Unlimited saved projects (demo)</li>
+                            <li><i>✓</i> Priority design workflow UI</li>
+                            <li><i>✓</i> Neon export presets</li>
+                        </ul>
+                        <div style="margin-top:16px"><a class="btn" href="dashboard.html"
+                                style="display:inline-block; width:100%; text-align:center">View Dashboard</a></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section>
+            <div class="container">
+                <div class="section-title">
+                    <h2 data-i18n="faq.h">Frequently asked questions</h2>
+                    <p>Transparent and simple</p>
+                </div>
+
+                <div class="grid-3" style="grid-template-columns: 1fr 1fr;">
+                    <div class="faq-item reveal">
+                        <button class="faq-q" type="button">
+                            <span>Does DesignPhoto AI actually generate images?</span>
+                            <span class="chev">▾</span>
+                        </button>
+                        <div class="faq-a">
+                            <p>This website is UI-only (no backend). It demonstrates the premium experience,
+                                interactions, sliders, and controls.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item reveal">
+                        <button class="faq-q" type="button">
+                            <span>Can I use multilingual UI?</span>
+                            <span class="chev">▾</span>
+                        </button>
+                        <div class="faq-a">
+                            <p>Yes. Toggle English, Arabic (RTL), and Kurdish UI from the navbar.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item reveal">
+                        <button class="faq-q" type="button">
+                            <span>Is the editor responsive?</span>
+                            <span class="chev">▾</span>
+                        </button>
+                        <div class="faq-a">
+                            <p>Yes. Layout adapts across desktop and mobile, including hamburger navigation.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item reveal">
+                        <button class="faq-q" type="button">
+                            <span>Do you support downloads?</span>
+                            <span class="chev">▾</span>
+                        </button>
+                        <div class="faq-a">
+                            <p>Buttons are provided for PNG/JPG export (UI demo). Real export would require
+                                backend/image processing.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-inner">
+            <div>
+                <div class="brand" style="gap:12px">
+                    <span class="brand-badge" aria-hidden="true">AI</span>
+                    <div>
+                        <strong>DesignPhoto</strong> <span>AI</span>
+                    </div>
+                </div>
+                <p style="margin:12px 0 0; color:var(--muted); line-height:1.7">Crafted for futuristic photo edits.</p>
+                <p style="margin:10px 0 0; color:var(--muted); font-size:13px" data-i18n="footer.note">© DesignPhoto AI.
+                    All rights reserved.</p>
+            </div>
+
+            <div class="footer-social" aria-label="Social media">
+                <div class="social" title="Twitter" aria-label="Twitter" role="button">𝕏</div>
+                <div class="social" title="Instagram" aria-label="Instagram" role="button">◎</div>
+                <div class="social" title="GitHub" aria-label="GitHub" role="button">⌁</div>
+                <div class="social" title="Dribbble" aria-label="Dribbble" role="button">◍</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Action Buttons -->
+    <div class="fab-wrap" aria-label="Quick actions">
+        <button class="fab primary" id="fab-primary" type="button" aria-label="Open Photo Editor">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 7h16v14H4z" stroke="white" stroke-width="1.8" />
+                <path d="M6 3h12v4H6z" stroke="white" stroke-width="1.8" />
+            </svg>
+        </button>
+        <div class="fab-tooltip">Editor</div>
+
+        <button class="fab" id="fab-generator" type="button" aria-label="Open AI Generator">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7z" stroke="white" stroke-width="1.8"
+                    stroke-linejoin="round" />
+            </svg>
+        </button>
+        <div class="fab-tooltip">Generator</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard — DesignPhoto AI</title>
+    <meta name="description" content="User dashboard for DesignPhoto AI. Login/register UI and saved projects." />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="bg-anim" aria-hidden="true"></div>
+    <div id="page-loader" role="status" aria-live="polite">
+        <div class="loader-card">
+            <div class="loader-top">
+                <div class="logo-mark" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2l2.2 6.6H21l-5.5 4 2.1 6.4L12 15.6 6.4 19l2.1-6.4L3 8.6h6.8L12 2z" stroke="white"
+                            stroke-width="1.6" stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="loader-title">DesignPhoto AI</div>
+                    <div class="loader-sub">Syncing dashboard…</div>
+                </div>
+            </div>
+            <div class="loader-bar" aria-hidden="true"><i></i></div>
+        </div>
+    </div>
+    <div class="cursor-glow" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html">
+                <span class="brand-badge" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2l2.2 6.6H21l-5.5 4 2.1 6.4L12 15.6 6.4 19l2.1-6.4L3 8.6h6.8L12 2z" stroke="white"
+                            stroke-width="1.8" stroke-linejoin="round" />
+                    </svg>
+                </span>
+                <div><strong>DesignPhoto</strong> <span>AI</span></div>
+            </a>
+
+            <nav class="nav-links" aria-label="Primary navigation">
+                <a data-nav="home" href="index.html">Home</a>
+                <a data-nav="generator" href="ai-generator.html">AI Generator</a>
+                <a data-nav="editor" href="photo-editor.html">Photo Editor</a>
+                <a data-nav="pricing" href="pricing.html">Pricing</a>
+                <a data-nav="about" href="about.html">About</a>
+                <a data-nav="contact" href="contact.html">Contact</a>
+                <a data-nav="dashboard" href="dashboard.html">Dashboard</a>
+            </nav>
+
+            <div class="header-actions">
+                <div class="field" style="min-width:130px">
+                    <label for="lang-select" style="display:block; margin-bottom:6px;">Language</label>
+                    <select id="lang-select" style="padding:10px 12px; border-radius:14px;">
+                        <option value="en">English</option>
+                        <option value="ar">Arabic</option>
+                        <option value="ku">Kurdish</option>
+                    </select>
+                </div>
+
+                <button id="theme-toggle" class="icon-btn" type="button" title="Toggle mode"
+                    aria-label="Toggle dark/light mode">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 12.8A9 9 0 1111.2 3a7 7 0 109.8 9.8z" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" />
+                    </svg>
+                </button>
+
+                <button id="hamburger" class="icon-btn hamburger" type="button" aria-label="Open menu">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-drawer" class="mobile-drawer" aria-label="Mobile menu">
+            <a data-nav="home" href="index.html">Home</a>
+            <a data-nav="generator" href="ai-generator.html">AI Generator</a>
+            <a data-nav="editor" href="photo-editor.html">Photo Editor</a>
+            <a data-nav="pricing" href="pricing.html">Pricing</a>
+            <a data-nav="about" href="about.html">About</a>
+            <a data-nav="contact" href="contact.html">Contact</a>
+            <a data-nav="dashboard" href="dashboard.html">Dashboard</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="section-title">
+                    <h2 class="reveal" style="font-size:26px">User Dashboard</h2>
+                    <p class="reveal">Login / Register (UI demo) + Saved projects</p>
+                </div>
+
+                <div class="two-col">
+                    <div class="panel glass reveal">
+                        <h3 style="margin:0 0 10px">Login</h3>
+                        <form id="login-form">
+                            <div class="field"><label for="login-email">Email</label><input id="login-email" type="text"
+                                    placeholder="you@example.com" /></div>
+                            <div class="field" style="margin-top:12px"><label for="login-pass">Password</label><input
+                                    id="login-pass" type="text" placeholder="••••••••" /></div>
+                            <div class="editor-toolbar" style="margin-top:12px">
+                                <button class="btn primary" type="submit">Login</button>
+                                <button class="btn" type="button" id="logout">Logout</button>
+                            </div>
+                            <p id="auth-status" style="margin:10px 0 0; color:var(--muted); font-size:13px"
+                                role="status" aria-live="polite"></p>
+                        </form>
+                    </div>
+
+                    <div class="panel glass reveal">
+                        <h3 style="margin:0 0 10px">Register</h3>
+                        <form id="register-form">
+                            <div class="field"><label for="reg-name">Name</label><input id="reg-name" type="text"
+                                    placeholder="Your name" /></div>
+                            <div class="field" style="margin-top:12px"><label for="reg-email">Email</label><input
+                                    id="reg-email" type="text" placeholder="you@example.com" /></div>
+                            <div class="field" style="margin-top:12px"><label for="reg-pass">Password</label><input
+                                    id="reg-pass" type="text" placeholder="Create password" /></div>
+                            <div class="editor-toolbar" style="margin-top:12px">
+                                <button class="btn primary" type="submit">Create account</button>
+                            </div>
+                        </form>
+
+                        <div class="panel" style="margin-top:14px">
+                            <h3 style="margin:0 0 8px">Quick actions</h3>
+                            <div class="editor-toolbar">
+                                <a class="btn" href="ai-generator.html">New Generation</a>
+                                <a class="btn primary" href="photo-editor.html">Edit Photo</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel glass reveal" style="margin-top:18px">
+                    <div class="section-title" style="margin:0 0 10px">
+                        <h2 style="font-size:18px">Saved Projects</h2>
+                        <p>Stored locally in your browser (demo).</p>
+                    </div>
+
+                    <div class="gallery" id="projects-grid" style="grid-template-columns: repeat(12, 1fr)"></div>
+
+                    <div class="editor-toolbar" style="margin-top:12px">
+                        <button class="btn" type="button" id="btn-clear">Clear projects</button>
+                        <div style="color:var(--muted); font-weight:800; font-size:13px">Tip: Generate/edit something
+                            then come back.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <div>
+                <div class="brand" style="gap:12px"><span class="brand-badge" aria-hidden="true">AI</span>
+                    <div><strong>DesignPhoto</strong> <span>AI</span></div>
+                </div>
+                <p style="margin:12px 0 0; color:var(--muted); line-height:1.7">© DesignPhoto AI. All rights reserved.
+                </p>
+            </div>
+            <div class="footer-social" aria-label="Social media">
+                <div class="social" title="Twitter" aria-label="Twitter" role="button">𝕏</div>
+                <div class="social" title="Instagram" aria-label="Instagram" role="button">◎</div>
+                <div class="social" title="GitHub" aria-label="GitHub" role="button">⌁</div>
+                <div class="social" title="Dribbble" aria-label="Dribbble" role="button">◍</div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="fab-wrap" aria-label="Quick actions">
+        <button class="fab primary" id="fab-primary" type="button" aria-label="Open Photo Editor"
+            onclick="location.href='photo-editor.html'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 7h16v14H4z" stroke="white" stroke-width="1.8" />
+                <path d="M6 3h12v4H6z" stroke="white" stroke-width="1.8" />
+            </svg>
+        </button>
+        <div class="fab-tooltip">Editor</div>
+
+        <button class="fab" id="fab-generator" type="button" aria-label="Open AI Generator"
+            onclick="location.href='ai-generator.html'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7z" stroke="white" stroke-width="1.8"
+                    stroke-linejoin="round" />
+            </svg>
+        </button>
+        <div class="fab-tooltip">Generator</div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        (function () {
+            const key = 'dpa_projects';
+            const authKey = 'dpa_auth';
+            const grid = document.getElementById('projects-grid');
+            const login = document.getElementById('login-form');
+            const reg = document.getElementById('register-form');
+            const status = document.getElementById('auth-status');
+            const logout = document.getElementById('logout');
+            const clear = document.getElementById('btn-clear');
+
+            const render = () => {
+                const raw = localStorage.getItem(key);
+                const arr = raw ? JSON.parse(raw) : [];
+                if (!grid) return;
+                grid.innerHTML = '';
+
+                if (!arr.length) {
+                    const empty = document.createElement('div');
+                    empty.className = 'panel glass';
+                    empty.style.gridColumn = 'span 12';
+                    empty.innerHTML = `<h3 style="margin:0 0 8px">No saved projects yet</h3><p style="margin:0; color:var(--muted); line-height:1.7">Use AI Generator or Photo Editor, then click “Save”.</p>`;
+                    grid.appendChild(empty);
+                    return;
+                }
+
+                arr.forEach((p, idx) => {
+                    const a = document.createElement('div');
+                    a.className = 'shot small';
+                    a.style.gridColumn = idx === 0 ? 'span 6' : 'span 3';
+                    a.setAttribute('role', 'group');
+                    const title = p.title || 'Untitled';
+                    const type = p.type || 'project';
+                    a.innerHTML = `
+            <div class="img" aria-hidden="true"></div>
+            <img alt="${title}" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23a855f7'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='900' height='600' fill='url(%23g)'/%3E%3Ctext x='50' y='90' fill='%23ffffff' opacity='.92' font-family='Arial' font-size='28'%3E${encodeURIComponent(title).replace(/%20/g, ' ')}%3C/text%3E%3Ctext x='50' y='130' fill='%23ffffff' opacity='.65' font-family='Arial' font-size='16'%3E${type}%3C/text%3E%3C/svg%3E" />
+            <div class="overlay"></div>
+            <div class="label"><b>${title.slice(0, 18)}${title.length > 18 ? '…' : ''}</b><span>${new Date(p.createdAt).toLocaleString()}</span></div>
+          `;
+                    grid.appendChild(a);
+                });
+            };
+
+            const setAuth = (name, email) => {
+                localStorage.setItem(authKey, JSON.stringify({ name, email, at: Date.now() }));
+            };
+
+            const getAuth = () => {
+                const raw = localStorage.getItem(authKey);
+                if (!raw) return null;
+                try { return JSON.parse(raw); } catch { return null; }
+            };
+
+            const updateAuthUI = () => {
+                const a = getAuth();
+                if (!status) return;
+                if (a) status.textContent = `Welcome back, ${a.name} ✓`;
+                else status.textContent = '';
+            };
+
+            login && login.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = document.getElementById('login-email').value.trim();
+                const pass = document.getElementById('login-pass').value.trim();
+                if (!email || !pass) { status.textContent = 'Enter email + password.'; return; }
+                setAuth('Creator', email);
+                status.textContent = 'Logged in ✓';
+                updateAuthUI();
+            });
+
+            reg && reg.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('reg-name').value.trim();
+                const email = document.getElementById('reg-email').value.trim();
+                if (!name || !email) { status.textContent = 'Enter name + email.'; return; }
+                setAuth(name, email);
+                status.textContent = 'Account created ✓';
+                updateAuthUI();
+            });
+
+            logout && logout.addEventListener('click', () => {
+                localStorage.removeItem(authKey);
+                updateAuthUI();
+                alert('Logged out (demo).');
+            });
+
+            clear && clear.addEventListener('click', () => {
+                localStorage.removeItem(key);
+                render();
+                alert('Projects cleared.');
+            });
+
+            render();
+            updateAuthUI();
+        })();
+    </script>
+</body>
+
+</html>

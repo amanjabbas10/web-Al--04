@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pricing — DesignPhoto AI</title>
+    <meta name="description" content="Pricing page for DesignPhoto AI." />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="bg-anim" aria-hidden="true"></div>
+    <div id="page-loader" role="status" aria-live="polite">
+        <div class="loader-card">
+            <div class="loader-top">
+                <div class="logo-mark" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2l2.2 6.6H21l-5.5 4 2.1 6.4L12 15.6 6.4 19l2.1-6.4L3 8.6h6.8L12 2z" stroke="white"
+                            stroke-width="1.6" stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="loader-title">DesignPhoto AI</div>
+                    <div class="loader-sub">Loading plans…</div>
+                </div>
+            </div>
+            <div class="loader-bar" aria-hidden="true"><i></i></div>
+        </div>
+    </div>
+    <div class="cursor-glow" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html">
+                <span class="brand-badge" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2l2.2 6.6H21l-5.5 4 2.1 6.4L12 15.6 6.4 19l2.1-6.4L3 8.6h6.8L12 2z" stroke="white"
+                            stroke-width="1.8" stroke-linejoin="round" />
+                    </svg>
+                </span>
+                <div><strong>DesignPhoto</strong> <span>AI</span></div>
+            </a>
+
+            <nav class="nav-links" aria-label="Primary navigation">
+                <a data-nav="home" href="index.html">Home</a>
+                <a data-nav="generator" href="ai-generator.html">AI Generator</a>
+                <a data-nav="editor" href="photo-editor.html">Photo Editor</a>
+                <a data-nav="pricing" href="pricing.html">Pricing</a>
+                <a data-nav="about" href="about.html">About</a>
+                <a data-nav="contact" href="contact.html">Contact</a>
+                <a data-nav="dashboard" href="dashboard.html">Dashboard</a>
+            </nav>
+
+            <div class="header-actions">
+                <div class="field" style="min-width:130px">
+                    <label for="lang-select" style="display:block; margin-bottom:6px;">Language</label>
+                    <select id="lang-select" style="padding:10px 12px; border-radius:14px;">
+                        <option value="en">English</option>
+                        <option value="ar">Arabic</option>
+                        <option value="ku">Kurdish</option>
+                    </select>
+                </div>
+
+                <button id="theme-toggle" class="icon-btn" type="button" title="Toggle mode"
+                    aria-label="Toggle dark/light mode">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 12.8A9 9 0 1111.2 3a7 7 0 109.8 9.8z" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" />
+                    </svg>
+                </button>
+
+                <button id="hamburger" class="icon-btn hamburger" type="button" aria-label="Open menu">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-drawer" class="mobile-drawer" aria-label="Mobile menu">
+            <a data-nav="home" href="index.html">Home</a>
+            <a data-nav="generator" href="ai-generator.html">AI Generator</a>
+            <a data-nav="editor" href="photo-editor.html">Photo Editor</a>
+            <a data-nav="pricing" href="pricing.html">Pricing</a>
+            <a data-nav="about" href="about.html">About</a>
+            <a data-nav="contact" href="contact.html">Contact</a>
+            <a data-nav="dashboard" href="dashboard.html">Dashboard</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="section-title">
+                    <h2 class="reveal" style="font-size:26px">Pricing</h2>
+                    <p class="reveal">Premium plans for creators — demo UI</p>
+                </div>
+
+                <div class="grid-3">
+                    <div class="price reveal">
+                        <div class="tag">Starter</div>
+                        <div class="big">Free</div>
+                        <ul>
+                            <li><i>✓</i> Basic generation UI</li>
+                            <li><i>✓</i> Limited saved projects (localStorage demo)</li>
+                            <li><i>✓</i> Standard exports (mock downloads)</li>
+                        </ul>
+                        <div style="margin-top:16px"><a class="btn" href="ai-generator.html"
+                                style="display:inline-block; width:100%; text-align:center">Start Free</a></div>
+                    </div>
+
+                    <div class="price popular reveal">
+                        <div class="tag">Popular</div>
+                        <div class="big">Pro</div>
+                        <h3 style="margin-top:10px">$19 / mo</h3>
+                        <ul>
+                            <li><i>✓</i> HD enhancement & neon filters</li>
+                            <li><i>✓</i> Advanced editor UI tools</li>
+                            <li><i>✓</i> Before/after precision preview</li>
+                        </ul>
+                        <div style="margin-top:16px"><a class="btn primary" href="dashboard.html"
+                                style="display:inline-block; width:100%; text-align:center">Go Pro</a></div>
+                    </div>
+
+                    <div class="price reveal">
+                        <div class="tag">Studio</div>
+                        <div class="big">Team</div>
+                        <h3 style="margin-top:10px">$49 / mo</h3>
+                        <ul>
+                            <li><i>✓</i> Unlimited saved projects (demo)</li>
+                            <li><i>✓</i> Priority workflow UI</li>
+                            <li><i>✓</i> Neon export presets</li>
+                        </ul>
+                        <div style="margin-top:16px"><a class="btn" href="dashboard.html"
+                                style="display:inline-block; width:100%; text-align:center">Join Studio</a></div>
+                    </div>
+                </div>
+
+                <div class="panel glass reveal" style="margin-top:18px">
+                    <div class="section-title" style="margin:0 0 10px">
+                        <h2 style="font-size:18px">Need something special?</h2>
+                        <p>Use Contact page for enterprise demos.</p>
+                    </div>
+                    <a class="btn primary" href="contact.html">Contact sales</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <div>
+                <div class="brand" style="gap:12px"><span class="brand-badge" aria-hidden="true">AI</span>
+                    <div><strong>DesignPhoto</strong> <span>AI</span></div>
+                </div>
+                <p style="margin:12px 0 0; color:var(--muted); line-height:1.7">© DesignPhoto AI. All rights reserved.
+                </p>
+            </div>
+            <div class="footer-social" aria-label="Social media">
+                <div class="social" title="Twitter" aria-label="Twitter" role="button">𝕏</div>
+                <div class="social" title="Instagram" aria-label="Instagram" role="button">◎</div>
+                <div class="social" title="GitHub" aria-label="GitHub" role="button">⌁</div>
+                <div class="social" title="Dribbble" aria-label="Dribbble" role="button">◍</div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="fab-wrap" aria-label="Quick actions">
+        <button class="fab primary" id="fab-primary" type="button" aria-label="Open Photo Editor"
+            onclick="location.href='photo-editor.html'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 7h16v14H4z" stroke="white" stroke-width="1.8" />
+                <path d="M6 3h12v4H6z" stroke="white" stroke-width="1.8" />
+            </svg>
+        </button>
+        <div class="fab-tooltip">Editor</div>
+
+        <button class="fab" id="fab-generator" type="button" aria-label="Open AI Generator"
+            onclick="location.href='ai-generator.html'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7z" stroke="white" stroke-width="1.8"
+                    stroke-linejoin="round" />
+            </svg>
+        </button>
+        <div class="fab-tooltip">Generator</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
